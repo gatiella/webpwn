@@ -1,0 +1,31 @@
+{
+  "target": "https://example.com",
+  "timestamp": "20260520_150805",
+  "total": 3,
+  "findings": [
+    {
+      "module": "waf",
+      "severity": "Medium",
+      "url": "https://example.com",
+      "title": "WAF Bypass: 5/5 Probes Passed",
+      "description": "5 attack probes were NOT blocked by Cloudflare. Rules may be incomplete.",
+      "evidence": "Blocked: 0 | Passed: 5"
+    },
+    {
+      "module": "waf",
+      "severity": "Info",
+      "url": "https://example.com",
+      "title": "WAF Detected: Cloudflare",
+      "description": "Cloudflare WAF fingerprinted. Standard payloads may be blocked. Consider encoding, case variation, chunked transfer, or slow HTTP evasion.",
+      "evidence": "Score: 7 | Signals: header:cf-ray, header:cf-cache-status, server:cloudflare"
+    },
+    {
+      "module": "websocket",
+      "severity": "Info",
+      "url": "https://example.com",
+      "title": "No WebSocket Endpoints Discovered",
+      "description": "No WebSocket endpoints found via source analysis or path probing.",
+      "evidence": "Probed 20 paths | Crawled 1 pages"
+    }
+  ]
+}

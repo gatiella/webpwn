@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WebPwn Report — https://example.com</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Courier New', monospace; background: #0d0d0d; color: #e0e0e0; padding: 2rem; }
+  h1 { color: #ff4444; font-size: 2rem; margin-bottom: 0.25rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.9rem; }
+  .summary { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .card { background: #1a1a1a; border-radius: 8px; padding: 1.25rem 1.75rem; min-width: 120px; text-align: center; }
+  .count { font-size: 2.5rem; font-weight: bold; }
+  .label { font-size: 0.8rem; color: #888; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; background: #111; border-radius: 8px; overflow: hidden; }
+  th { background: #1f1f1f; color: #ff4444; padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem; letter-spacing: 0.05em; }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid #1f1f1f; font-size: 0.85rem; vertical-align: top; }
+  tr:hover td { background: #161616; }
+  a { color: #44aaff; text-decoration: none; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+  code { background: #1f1f1f; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; word-break: break-all; }
+  .badge { padding: 3px 8px; border-radius: 4px; color: #fff; font-size: 0.75rem; font-weight: bold; }
+  .empty { text-align: center; padding: 3rem; color: #444; font-size: 1.2rem; }
+  .meta { color: #555; font-size: 0.8rem; margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>⚡ WebPwn Report</h1>
+<div class="subtitle">Automated Web Vulnerability Scanner</div>
+<div class="meta">
+  Target: <strong style="color:#fff">https://example.com</strong> &nbsp;|&nbsp;
+  Scanned: 20260520_145526 &nbsp;|&nbsp;
+  Total findings: <strong style="color:#ff4444">9</strong>
+</div>
+<div class="summary">
+            <div class="card" style="border-top: 4px solid #ff4444">
+                <div class="count" style="color:#ff4444">0</div>
+                <div class="label">Critical</div>
+            </div>
+            <div class="card" style="border-top: 4px solid #ff8800">
+                <div class="count" style="color:#ff8800">1</div>
+                <div class="label">High</div>
+            </div>
+            <div class="card" style="border-top: 4px solid #ffcc00">
+                <div class="count" style="color:#ffcc00">2</div>
+                <div class="label">Medium</div>
+            </div>
+            <div class="card" style="border-top: 4px solid #44aaff">
+                <div class="count" style="color:#44aaff">4</div>
+                <div class="label">Low</div>
+            </div>
+            <div class="card" style="border-top: 4px solid #aaaaaa">
+                <div class="count" style="color:#aaaaaa">2</div>
+                <div class="label">Info</div>
+            </div></div>
+<table><thead><tr><th>Severity</th><th>Title</th><th>URL</th><th>Description</th><th>Evidence</th></tr></thead><tbody>
+            <tr>
+                <td><span class="badge" style="background:#ff8800">High</span></td>
+                <td><strong>Missing Header: Content-Security-Policy</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Missing Content-Security-Policy. XSS mitigations absent.</td>
+                <td><code>Header 'Content-Security-Policy' not present in response</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#ffcc00">Medium</span></td>
+                <td><strong>Missing Header: Strict-Transport-Security</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Missing HSTS header. Site vulnerable to protocol downgrade attacks.</td>
+                <td><code>Header 'Strict-Transport-Security' not present in response</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#ffcc00">Medium</span></td>
+                <td><strong>Missing Header: X-Frame-Options</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Missing X-Frame-Options. Site may be vulnerable to clickjacking.</td>
+                <td><code>Header 'X-Frame-Options' not present in response</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#44aaff">Low</span></td>
+                <td><strong>Missing Header: X-Content-Type-Options</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Missing X-Content-Type-Options. Browser MIME sniffing enabled.</td>
+                <td><code>Header 'X-Content-Type-Options' not present in response</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#44aaff">Low</span></td>
+                <td><strong>Missing Header: Referrer-Policy</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Missing Referrer-Policy. Sensitive URL data may leak.</td>
+                <td><code>Header 'Referrer-Policy' not present in response</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#44aaff">Low</span></td>
+                <td><strong>Missing Header: Permissions-Policy</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Missing Permissions-Policy header.</td>
+                <td><code>Header 'Permissions-Policy' not present in response</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#44aaff">Low</span></td>
+                <td><strong>Missing Header: X-XSS-Protection</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Missing legacy X-XSS-Protection header.</td>
+                <td><code>Header 'X-XSS-Protection' not present in response</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#aaaaaa">Info</span></td>
+                <td><strong>Information Disclosure via Header: Server</strong><br><small>headers</small></td>
+                <td><a href="https://example.com" target="_blank">https://example.com</a></td>
+                <td>Exposes server software version</td>
+                <td><code>Server: cloudflare</code></td>
+            </tr>
+            <tr>
+                <td><span class="badge" style="background:#aaaaaa">Info</span></td>
+                <td><strong>Subdomain Discovered: www.example.com</strong><br><small>subdomains</small></td>
+                <td><a href="https://www.example.com" target="_blank">https://www.example.com</a></td>
+                <td>Subdomain resolves and responds over HTTPS.</td>
+                <td><code>HTTP 200 | Server: cloudflare</code></td>
+            </tr></tbody></table>
+</body>
+</html>

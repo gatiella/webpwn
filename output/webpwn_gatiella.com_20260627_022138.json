@@ -1,0 +1,23 @@
+{
+  "target": "gatiella.com",
+  "timestamp": "20260627_022138",
+  "total": 2,
+  "findings": [
+    {
+      "module": "ssrf_oob",
+      "severity": "Info",
+      "url": "gatiella.com",
+      "title": "No OOB Callbacks Received",
+      "description": "No blind SSRF detected via OOB. Target may be firewalled from outbound requests, or no SSRF-vulnerable parameters were found.",
+      "evidence": "Listener: http://192.168.0.102:8877 | Tested params: 0"
+    },
+    {
+      "module": "websocket",
+      "severity": "Info",
+      "url": "gatiella.com",
+      "title": "No WebSocket Endpoints Discovered",
+      "description": "No WebSocket endpoints found via source analysis or path probing.",
+      "evidence": "Probed 20 paths | Crawled 0 pages"
+    }
+  ]
+}
